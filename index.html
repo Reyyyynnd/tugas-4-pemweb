@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Sederhana</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            text-align: center;
+            padding: 50px;
+        }
+        #game-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #score, #attempts {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        #question {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .answer {
+            background: #2196F3;
+        }
+        .answer:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-box">
+        <h2 id="welcome">Selamat datang di Game!</h2>
+        <p id="question">Klik tombol mulai untuk bermain.</p>
+        <button onclick="startGame()">Mulai</button>
+        <div id="score">Skor: 0</div>
+        <div id="attempts">Percobaan: 0</div>
+    </div>
+
+    <script>
+        let skor = 0;
+        let percobaan = 0;
+        let nama = "";
+
+        function startGame() {
+            nama = prompt("Siapa namamu?");
+            document.getElementById("welcome").innerText = "Halo " + nama + "!";
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            percobaan++;
+            document.getElementById("attempts").innerText = "Percobaan: " + percobaan;
+
+            let soal = [
+                {q: "2 + 2 = ?", a: 4},
+                {q: "9 * 12 = ?", a: 108},
+                {q: "√144 = ?", a: 12},
+                {q: "5 + 7 = ?", a: 12},
+                {q: "10 / 2 = ?", a: 5}
+            ];
+
+            let current = soal[Math.floor(Math.random() * soal.length)];
+            document.getElementById("question").innerText = current.q;
+
+            let box = document.getElementById("game-box");
+            let oldButtons = document.querySelectorAll(".answer");
+            oldButtons.forEach(btn => btn.remove());
+
+            for (let i = current.a - 2; i <= current.a + 2; i++) {
+                let btn = document.createElement("button");
+                btn.className = "answer";
+                btn.innerText = i;
+                btn.onclick = function() {
+                    if (i === current.a) {
+                        skor++;
+                        document.getElementById("score").innerText = "Skor: " + skor;
+                        alert("Benar!");
+                    } else {
+                        alert("Salah! Game selesai.");
+                        alert("Terima kasih sudah bermain, " + nama + ". Skor akhir: " + skor);
+                        return;
+                    }
+                    nextQuestion();
+                };
+                box.appendChild(btn);
+            }
+        }
+    </script>
+</body>
+</html>
